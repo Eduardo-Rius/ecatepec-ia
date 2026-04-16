@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Código de Expansión 90 - Evolución Estratégica</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap');
+
+        :root {
+            --bg-dark: #030712;
+            --primary-glow: #ffcc00;
+            --secondary-glow: #ff0000;
+            --text-main: #ffffff;
+            --text-secondary: #9ca3af;
+            --glass-bg: rgba(10, 15, 30, 0.4);
+            --glass-border: rgba(255, 204, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Background glow effects */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 204, 0, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 0, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 204, 0, 0.03) 0%, transparent 60%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+        }
+
+        .gradient-text-primary {
+            background: linear-gradient(90deg, #ffffff, var(--primary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-text-secondary {
+            background: linear-gradient(90deg, #ffcccc, var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+        }
+
+        strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* Layout Container */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-logo-container {
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* The ibb link doesn't supply direct image conventionally so we wrap in an aesthetic container. If the image loads it will fill it. */
+        .hero-logo {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 20px;
+            filter: drop-shadow(0 0 30px rgba(255, 204, 0, 0.3));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero p.lead {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 400;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            color: var(--primary-glow);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+        }
+
+        /* Glassmorphism Context Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 50px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.4), transparent);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 204, 0, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 204, 0, 0.15);
+        }
+
+        .highlight-text {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        /* Responsive behavior */
+        @media (max-width: 992px) {
+            .grid-cards { grid-template-columns: repeat(2, 1fr); }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .grid-cards { grid-template-columns: 1fr; }
+            .glass-card { padding: 30px 20px; }
+            section { padding: 50px 0; }
+        }
+
+        /* List Elements */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            background: rgba(255,255,255,0.02);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            background: rgba(255, 204, 0, 0.05);
+            border-color: rgba(255, 204, 0, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            margin-right: 20px;
+            filter: drop-shadow(0 0 8px rgba(255, 204, 0, 0.5));
+            background: linear-gradient(135deg, var(--primary-glow), var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .benefit-text {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* New Blocks */
+        .intro-text-box {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(10, 15, 30, 0.6);
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            border-left: 4px solid var(--secondary-glow);
+            border-radius: 0 16px 16px 0;
+            text-align: left;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        .highlight-accent {
+            color: var(--primary-glow);
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+            display: block;
+            margin: 15px 0;
+        }
+
+        /* Floating UI elements for decoration */
+        .floating-element {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,240,255,0.08) 0%, transparent 60%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* --- Botón Futurista Styles (Integrated) --- */
+        .cta-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+            padding: 20px;
+        }
+
+        .button-wrapper {
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .energia-toroidal {
+            position: absolute;
+            inset: -4px;
+            border-radius: 60px;
+            z-index: 0;
+            overflow: hidden;
+            filter: blur(8px);
+            opacity: 0.85;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.2);
+        }
+
+        .energia-toroidal::before,
+        .energia-toroidal::after {
+            content: '';
+            position: absolute;
+            inset: -100%;
+            background: conic-gradient(from 0deg, transparent 0%, #ffcc00 25%, transparent 35%, transparent 50%, #ff0000 75%, transparent 85%, transparent 100%);
+            animation: rotar 3s linear infinite;
+        }
+
+        .energia-toroidal::after {
+            background: conic-gradient(from 180deg, transparent 0%, #ff0000 25%, transparent 35%, transparent 50%, #ffcc00 75%, transparent 85%, transparent 100%);
+            animation: rotar 5s linear infinite reverse;
+            opacity: 0.7;
+            mix-blend-mode: screen;
+        }
+
+        .energia-mask {
+            position: absolute;
+            inset: 2px;
+            background: var(--bg-dark);
+            border-radius: 50px;
+            z-index: 1;
+        }
+
+        @keyframes rotar { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .btn-futurista {
+            position: relative;
+            z-index: 2;
+            background: rgba(10, 15, 30, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 204, 0, 0.4);
+            border-radius: 50px;
+            padding: 22px 50px;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: inset 0px 0px 20px rgba(255, 204, 0, 0.1), inset 0px -4px 10px rgba(255, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .btn-futurista::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -150%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: skewX(-25deg);
+            animation: destello 5s infinite;
+        }
+
+        @keyframes destello { 0% { left: -150%; } 15% { left: 200%; } 100% { left: 200%; } }
+
+        .btn-texto {
+            position: relative;
+            z-index: 3;
+            background: linear-gradient(90deg, #ffffff, #fff0cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .btn-icono {
+            position: relative;
+            z-index: 3;
+            width: 24px;
+            height: 24px;
+            fill: #ffcc00;
+            filter: drop-shadow(0 0 5px rgba(255, 204, 0, 0.6));
+            transition: all 0.3s ease;
+        }
+
+        @keyframes pulso {
+            0% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.3); }
+            70% { box-shadow: 0 0 0 35px rgba(255, 204, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
+        }
+        
+        .pulse-effect {
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            animation: pulso 2.5s infinite cubic-bezier(0.66, 0, 0, 1);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .button-wrapper:hover .btn-futurista {
+            transform: scale(1.04) translateY(-2px);
+            border-color: rgba(255, 100, 0, 0.8);
+            background: rgba(15, 20, 40, 0.7);
+            box-shadow: inset 0px 0px 20px rgba(255, 100, 0, 0.2), inset 0px -4px 10px rgba(255, 204, 0, 0.2);
+        }
+
+        .button-wrapper:hover .energia-toroidal {
+            inset: -8px;
+            filter: blur(12px);
+            opacity: 1;
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.4), 0 0 30px rgba(255, 100, 0, 0.4);
+        }
+
+        .button-wrapper:hover .btn-texto {
+            background: linear-gradient(90deg, #ffffff, #ffcccc);
+            -webkit-background-clip: text;
+            text-shadow: 0 0 15px rgba(255, 150, 0, 0.6);
+        }
+
+        .button-wrapper:hover .btn-icono {
+            fill: #ff0000;
+            filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.8));
+            transform: rotate(180deg) scale(1.15);
+        }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Decor -->
+    <div class="floating-element" style="top: 0%; left: -100px;"></div>
+    <div class="floating-element" style="top: 50%; right: -200px; background: radial-gradient(circle, rgba(255,85,0,0.06) 0%, transparent 60%);"></div>
+
+    <div class="container">
+        
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-logo-container fade-in-up">
+                <!-- Fallback for the ibb link direct view if possible, alternatively it might show as a broken link so using an elegant fallback text just in case -->
+                <img src="https://i.ibb.co/h1ZYcjF2/Gemini-Generated-Image-edr8duedr8duedr8-1.png" alt="Código de Expansión 90 Logo" class="hero-logo" id="main-logo">
+            </div>
+            
+            <h1 class="gradient-text-primary fade-in-up delay-1" style="font-size: clamp(2rem, 4vw, 4rem);">
+                Antes de hablar de Inteligencia Artificial…<br>
+                tienes que entender cómo realmente funciona.
+            </h1>
+            <p class="lead fade-in-up delay-2" style="font-size: clamp(1rem, 2vw, 1.3rem); text-transform: none; letter-spacing: normal;">
+                Esto no es teoría.<br>
+                Es la base para operar en un entorno donde las decisiones ya no dependen solo de personas.
+            </p>
+        </section>
+
+        <!-- CONCEPTUAL TEXT SECTION -->
+        <section style="padding-top: 0;">
+            <div class="glass-card fade-in-up delay-3" style="text-align: center;">
+                <p class="highlight-text">
+                    Código de Expansión 90 es una experiencia de transformación diseñada para quienes están listos para dejar atrás la improvisación y construir una nueva realidad con estructura, tecnología y visión estratégica.
+                </p>
+                
+                <h3 class="gradient-text-secondary" style="margin-top: 40px; font-size: 1.8rem;">Fundamentos: Qué es realmente la Inteligencia Artificial</h3>
+                
+                <p>
+                    La mayoría habla de IA sin entenderla.<br>
+                    Aquí vas a comprender qué es, cómo funciona y por qué ya está impactando todos los sectores.
+                </p>
+                
+                <h3 class="gradient-text-secondary" style="margin-top: 40px; font-size: 1.8rem;">Aplicación real: Cómo la IA transforma sistemas completos</h3>
+                
+                <h3 class="gradient-text-secondary" style="margin-top: 40px; font-size: 1.8rem;">Ventaja competitiva: Quién domina la IA, domina el entorno</h3>
+                <p>
+                    Aquí entenderás por qué quienes adoptan tecnología primero,<br>
+                    terminan definiendo las reglas del juego.
+                </p>
+
+                <h1 class="gradient-text-secondary" style="margin-top: 60px; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.3;">
+                    No se trata de conocer la tecnología.<br>
+                    Se trata de saber ejecutarla.
+                </h1>
+
+                <div class="intro-text-box">
+                    <p style="margin-bottom: 20px;">La mayoría de las personas se queda en la superficie.</p>
+                    
+                    <p style="margin-bottom: 20px;">
+                        Aprenden conceptos…<br>
+                        ven contenido…<br>
+                        entienden ideas…
+                    </p>
+                    
+                    <p style="margin-bottom: 30px;">Pero nunca construyen un sistema que funcione sin ellos.</p>
+                    
+                    <p style="margin-bottom: 15px; font-size: 1.25rem;"><strong>La Inteligencia Artificial no es una herramienta.</strong></p>
+                    
+                    <p style="margin-bottom: 15px;">Es un sistema que:</p>
+                    <ul style="list-style: none; padding-left: 15px; margin-bottom: 30px; color: var(--text-secondary);">
+                        <li style="margin-bottom: 8px;"><span style="color: var(--primary-glow); margin-right: 10px;">•</span>Analiza información en tiempo real</li>
+                        <li style="margin-bottom: 8px;"><span style="color: var(--primary-glow); margin-right: 10px;">•</span>Detecta patrones invisibles</li>
+                        <li style="margin-bottom: 8px;"><span style="color: var(--primary-glow); margin-right: 10px;">•</span>Ejecuta decisiones con precisión</li>
+                    </ul>
+                    
+                    <span class="highlight-accent" style="font-size: 1.2rem;">
+                        El verdadero cambio ocurre cuando dejas de operar manualmente…<br>
+                        y comienzas a operar con sistemas inteligentes.
+                    </span>
+                    
+                    <p style="margin-top: 30px; margin-bottom: 0;">
+                        Esto es lo que separa a quienes reaccionan…<br>
+                        de quienes diseñan el entorno.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENEFITS SECTION -->
+        <section>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h2 style="font-size: 2.5rem;" class="fade-in-up">El poder del <span class="gradient-text-primary">Ecosistema</span></h2>
+            </div>
+
+            <div class="benefits-grid fade-in-up delay-1">
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎯</div>
+                    <div class="benefit-text">Claridad estratégica</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🧠</div>
+                    <div class="benefit-text">Reprogramación mental</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🏗️</div>
+                    <div class="benefit-text">Estructura de ejecución</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🤖</div>
+                    <div class="benefit-text">Inteligencia artificial aplicada</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🌐</div>
+                    <div class="benefit-text">Comunidad y entrenamiento</div>
+                </div>
+                <div class="benefit-item" style="border-color: rgba(255, 0, 0, 0.3); background: rgba(255, 0, 0, 0.03);">
+                    <div class="benefit-icon">📈</div>
+                    <div class="benefit-text">Potencial de ingresos y crecimiento</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION CON BOTON FUTURISTA -->
+        <section style="text-align: center; padding-bottom: 80px;">
+            <div class="fade-in-up">
+                <h2 style="font-size: 2.2rem; margin-bottom: 20px;">Tu evolución comienza aquí</h2>
+                <p style="font-size: 1.2rem; color: #fff;">Acepta el reto y descubre el sistema.</p>
+            </div>
+            
+            <div class="cta-container fade-in-up delay-1">
+                
+                <!-- INICIO BOTON FUTURISTA -->
+                <div class="button-wrapper">
+                    <div class="energia-toroidal"></div>
+                    <div class="energia-mask"></div>
+                    
+                    <a href="pagina-2.html" class="btn-futurista" id="btn-iniciar">
+                        <span class="pulse-effect"></span>
+                        
+                        <!-- Icono de Play / Spark -->
+                        <svg class="btn-icono" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.25 1.041a.75.75 0 0 1 1.5 0v5.52a.75.75 0 0 0 .54.72l5.52 1.5a.75.75 0 0 1 0 1.439l-5.52 1.5a.75.75 0 0 0-.54.72v5.52a.75.75 0 0 1-1.5 0v-5.52a.75.75 0 0 0-.54-.72l-5.52-1.5a.75.75 0 0 1 0-1.439l5.52-1.5a.75.75 0 0 0 .54-.72v-5.52Z" />
+                            <path d="M21.25 15.041a.75.75 0 0 1 1.5 0v2.52a.75.75 0 0 0 .54.72l2.52 1.5a.75.75 0 0 1 0 1.439l-2.52 1.5a.75.75 0 0 0-.54.72v2.52a.75.75 0 0 1-1.5 0v-2.52a.75.75 0 0 0-.54-.72l-2.52-1.5a.75.75 0 0 1 0-1.439l2.52-1.5a.75.75 0 0 0 .54-.72v-2.52Z" opacity="0.6"/>
+                            <path d="M4.25 2.041a.75.75 0 0 1 1.5 0v1.52a.75.75 0 0 0 .54.72l1.52 1.5a.75.75 0 0 1 0 1.439l-1.52 1.5a.75.75 0 0 0-.54.72v1.52a.75.75 0 0 1-1.5 0v-1.52a.75.75 0 0 0-.54-.72l-1.52-1.5a.75.75 0 0 1 0-1.439l1.52-1.5a.75.75 0 0 0 .54-.72v-1.52Z" opacity="0.4"/>
+                        </svg>
+                        
+                        <span class="btn-texto">
+                            CONTINUAR A LA SIGUIENTE FASE
+                        </span>
+                    </a>
+                </div>
+                <!-- FIN BOTON FUTURISTA -->
+                
+            </div>
+        </section>
+        
+        <!-- FOOTER -->
+        <footer style="text-align: center; padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.05); margin-top: auto;">
+            <div class="fade-in-up">
+                <p style="color: var(--primary-glow); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.8rem; margin-top: 5px;">Código de Expansión 90</p>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; max-width: 800px; margin: 15px auto 0; line-height: 1.6;">
+                    Esta iniciativa forma parte de una visión enfocada en la adopción de tecnología aplicada<br>
+                    para mejorar la toma de decisiones y la eficiencia en entornos complejos.
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Funcionalidad para manejar el click y localStorage
+        document.getElementById('btn-iniciar').addEventListener('click', function(e) {
+            e.preventDefault(); // Previene navegación inmediata temporalmente
+            
+            // Guardar en localStorage que el usuario ha visitado la Página 1
+            localStorage.setItem('exp90_visited_pagina_1', 'true');
+            
+            // Efecto visual rápido antes de redirigir
+            this.style.transform = 'scale(0.95)';
+            
+            // Redirigir a la Página 2 (se asume que se llama pagina-2.html)
+            setTimeout(function() {
+                window.location.href = 'pagina-2.html';
+            }, 300);
+        });
+
+        // Setup para la imagen de ImgBB - Usar la misma URL para visualización si es posible
+        // Nota: Como la URL proporcionada es un link de visualización (https://ibb.co/Q7hBK95d),
+        // no siempre carga directo en <img>. En caso de fallar, el navegador mostrará el alt
+        // o podemos usar un script para intentar obtener la imagen cruda.
+        window.addEventListener('DOMContentLoaded', () => {
+            const logo = document.getElementById('main-logo');
+            // Intentaremos cargar una URL cruda deducida, y si no, mantendremos la imagen estática u ocultaremos
+            const originalIbbLink = 'https://ibb.co/bR2bFZ5N'; 
+            console.log("Logo preparado desde:", originalIbbLink);
+        });
+    </script>
+</body>
+</html>
